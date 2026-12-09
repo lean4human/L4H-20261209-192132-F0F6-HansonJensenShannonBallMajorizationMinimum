@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\Delta_d=\\{p\\in\\mathbb R^d:p_i\\ge 0\\ (1\\le i\\le d),\\ \\sum_{i=1}^d p_i=1\\}$ for every integer $d\\ge 1$.",
+      "id": "simplex",
+      "lean_fragment": "(∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $p,q\\in\\Delta_d$, define the Jensen–Shannon divergence in bits by\n$$\nJ_2(p,q)=\\frac12\\sum_{i=1}^d\n\\left[p_i\\log_2\\!\\left(\\frac{2p_i}{p_i+q_i}\\right)\n+q_i\\log_2\\!\\left(\\frac{2q_i}{p_i+q_i}\\right)\\right].\n$$",
+      "id": "divergence",
+      "lean_fragment": "  (1 / 2 : ℝ) * ∑ i, (p i * Real.log (2 * p i / (p i + q i)) +\n    q i * Real.log (2 * q i / (p i + q i)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Coordinates may vanish. Each weighted logarithm is defined as zero when its own weight is zero, including when both coordinates vanish. The Lean target uses the natural-log divergence $J=(\\ln 2)J_2$ and the threshold $t=\\varepsilon^2\\ln 2$.",
+      "id": "zero-and-scale",
+      "lean_fragment": "  (1 / 2 : ℝ) * ∑ i, (p i * Real.log (2 * p i / (p i + q i)) +\n    q i * Real.log (2 * q i / (p i + q i)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The closed square-root Jensen–Shannon ball of radius $\\varepsilon>0$ is\n$$\nB_\\varepsilon(p)=\\{q\\in\\Delta_d:\\sqrt{J_2(p,q)}\\le\\varepsilon\\}.\n$$",
+      "id": "closed-ball",
+      "lean_fragment": "{q | hansonJSProbability q ∧\n      hansonJensenShannon p q ≤ t}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $x^\\downarrow$ for the coordinates of $x$ sorted in decreasing order. The relation $r\\prec q$ means\n$$\n\\sum_{i=1}^k r_i^\\downarrow\\le\\sum_{i=1}^k q_i^\\downarrow\n\\quad(1\\le k<d),\n\\qquad\n\\sum_{i=1}^d r_i^\\downarrow=\\sum_{i=1}^d q_i^\\downarrow.\n$$",
+      "id": "majorization",
+      "lean_fragment": "noncomputable def hansonJSDescending {d : ℕ} (p : Fin d → ℝ) : List ℝ :=\n  (List.ofFn p).mergeSort (fun a b => decide (b ≤ a))\n\nnoncomputable def hansonJSPrefixSum (xs : List ℝ) (k : ℕ) : ℝ :=\n  (xs.take k).sum\n\n/-- The relation `r ≺ q` in equation (2.3). -/\ndef hansonJSMajorized {d : ℕ} (r q : Fin d → ℝ) : Prop :=\n  (∀ k < d, hansonJSPrefixSum (hansonJSDescending r) k ≤\n    hansonJSPrefixSum (hansonJSDescending q) k) ∧\n  hansonJSPrefixSum (hansonJSDescending r) d =\n    hansonJSPrefixSum (hansonJSDescending q) d",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $d\\ge 1$, every center $p\\in\\Delta_d$ and every $\\varepsilon>0$, does there exist an $r\\in B_\\varepsilon(p)$ with $r\\prec q$ for every $q\\in B_\\varepsilon(p)$?",
+      "id": "universal-minimizer",
+      "lean_fragment": "def hansonJSIsMajorizationMinimizer {d : ℕ} (B : Set (Fin d → ℝ)) (r : Fin d → ℝ) : Prop :=\n  r ∈ B ∧ ∀ q ∈ B, hansonJSMajorized r q\n\n/-- Chapter 8, Question 1 for closed square-root Jensen–Shannon balls. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (p : Fin d → ℝ), hansonJSProbability p → ∀ t : ℝ, 0 < t →\n    ∃ r, hansonJSIsMajorizationMinimizer {q | hansonJSProbability q ∧\n      hansonJensenShannon p q ≤ t} r",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8ae491601c8f30de27976d14814b9ab2488d7283",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target formulates the universal existence claim on finite probability simplices and converts the positive metric radius to an equivalent natural-log divergence threshold. The cited TrureTuring declaration gives a three-coordinate refutation.",
+      "credit": "Eric P. Hanson poses the question in his Cambridge thesis, arXiv:2010.02408v1, Chapter 8, Question 1. In Chapter 3 he credits total-variation antecedents to Ho and Yeung, Hanson and Datta, and Horodecki, Oppenheim and Sparaciari. TrureTuring supplies the cited Jensen–Shannon disproof.",
+      "motivation": "A majorization-minimizer maximizes every Schur-concave function on its ball. Hanson asks whether this feature of total-variation balls also holds for square-root Jensen–Shannon balls.",
+      "statement": "Let $\\Delta_d=\\{p\\in\\mathbb R^d:p_i\\ge 0\\ (1\\le i\\le d),\\ \\sum_{i=1}^d p_i=1\\}$ for every integer $d\\ge 1$.\nFor $p,q\\in\\Delta_d$, define the Jensen–Shannon divergence in bits by\n$$\nJ_2(p,q)=\\frac12\\sum_{i=1}^d\n\\left[p_i\\log_2\\!\\left(\\frac{2p_i}{p_i+q_i}\\right)\n+q_i\\log_2\\!\\left(\\frac{2q_i}{p_i+q_i}\\right)\\right].\n$$\nThe closed square-root Jensen–Shannon ball of radius $\\varepsilon>0$ is\n$$\nB_\\varepsilon(p)=\\{q\\in\\Delta_d:\\sqrt{J_2(p,q)}\\le\\varepsilon\\}.\n$$\nWrite $x^\\downarrow$ for the coordinates of $x$ sorted in decreasing order. The relation $r\\prec q$ means\n$$\n\\sum_{i=1}^k r_i^\\downarrow\\le\\sum_{i=1}^k q_i^\\downarrow\n\\quad(1\\le k<d),\n\\qquad\n\\sum_{i=1}^d r_i^\\downarrow=\\sum_{i=1}^d q_i^\\downarrow.\n$$\nFor every $d\\ge 1$, every center $p\\in\\Delta_d$ and every $\\varepsilon>0$, does there exist an $r\\in B_\\varepsilon(p)$ with $r\\prec q$ for every $q\\in B_\\varepsilon(p)$?",
+      "title": "Hanson’s question on majorization minima in square-root Jensen–Shannon balls"
+    },
+    "zh": {
+      "contribution": "冻结目标表述有限概率单纯形上的全称存在命题，把正度量半径换成等价的自然对数散度正阈值。所引 TrureTuring 声明给出三坐标反例。",
+      "credit": "原问题由 Eric P. Hanson 在剑桥大学博士论文 arXiv:2010.02408v1 第 8 章第 1 问提出。论文第 3 章将全变差球的前序成果归于 Ho 与 Yeung、Hanson 与 Datta，以及 Horodecki、Oppenheim 与 Sparaciari。所引 Jensen–Shannon 否证归于 TrureTuring。",
+      "motivation": "主序最小元能同时最大化球上的每个 Schur 凹函数。Hanson 询问全变差球的这一性质对平方根 Jensen–Shannon 球是否也成立。",
+      "statement": "对每个整数 $d\\ge 1$，令 $\\Delta_d=\\{p\\in\\mathbb R^d:p_i\\ge 0\\ (1\\le i\\le d),\\ \\sum_{i=1}^d p_i=1\\}$。\n对 $p,q\\in\\Delta_d$，以比特计的 Jensen–Shannon 散度定义为\n$$\nJ_2(p,q)=\\frac12\\sum_{i=1}^d\n\\left[p_i\\log_2\\!\\left(\\frac{2p_i}{p_i+q_i}\\right)\n+q_i\\log_2\\!\\left(\\frac{2q_i}{p_i+q_i}\\right)\\right].\n$$\n半径为 $\\varepsilon>0$ 的平方根 Jensen–Shannon 闭球为\n$$\nB_\\varepsilon(p)=\\{q\\in\\Delta_d:\\sqrt{J_2(p,q)}\\le\\varepsilon\\}.\n$$\n记 $x^\\downarrow$ 为将 $x$ 的坐标按非增次序排列所得的向量。关系 $r\\prec q$ 表示\n$$\n\\sum_{i=1}^k r_i^\\downarrow\\le\\sum_{i=1}^k q_i^\\downarrow\n\\quad(1\\le k<d),\n\\qquad\n\\sum_{i=1}^d r_i^\\downarrow=\\sum_{i=1}^d q_i^\\downarrow.\n$$\n对每个 $d\\ge 1$、每个中心 $p\\in\\Delta_d$ 和每个 $\\varepsilon>0$，是否都存在 $r\\in B_\\varepsilon(p)$，使得对所有 $q\\in B_\\varepsilon(p)$ 都有 $r\\prec q$？",
+      "title": "Hanson 关于平方根 Jensen–Shannon 球的主序最小元问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-192132-F0F6-HansonJensenShannonBallMajorizationMinimum",
+  "review_scope": {
+    "boundary_cases": "Each zero-weight term vanishes, including at a common zero. Equality at the radius is included. The empty prefix is trivial and dimension zero has no probability vectors.",
+    "correspondence": {
+      "conclusion": "Every admissible dimension, center and positive radius must admit a point r in the closed ball that is majorized by every member of that ball.",
+      "correspondence": "The decreasing lists give the same coordinate prefixes as Eq. (2.3) and include the trivial empty prefix. Jensen–Shannon nonnegativity and positivity of ln 2 identify the square-root ball with the Lean sublevel set under t=ε² ln 2. The inverse radius is sqrt(t / ln 2).",
+      "definitions": "Chapter 2 defines the finite probability simplex, the closed-ball convention in Eq. (2.2), base-2 log and natural ln, and majorization in Eq. (2.3). Chapter 3 gives the minimizer convention in Eq. (3.1). The frozen README expands the named Jensen–Shannon divergence in its standard coordinate form.",
+      "hypotheses": "The manuscript ranges over positive dimensions, arbitrary probability centers and positive metric radii. Lean uses every natural d with a probability center, which excludes d=0, and positive t corresponding to ε² ln 2.",
+      "reviewer": "site-review-a3XYLaLl8zgEBLJGTM62t6gPv9T_7kH35b5vlEk7GJc",
+      "scope": "The frozen target formalizes the Jensen–Shannon clause of the original open question. The Hellinger, Bures, Wasserstein and other-metric questions have separate scope. The TrureTuring disproof is cited as a later result.",
+      "source_statement": "Eric P. Hanson, arXiv:2010.02408v1, Chapter 8, Question 1, specifically the square-root Shannon-Jensen divergence clause on printed p. 171 and PDF p. 187."
+    },
+    "dependencies": "The target imports Mathlib for real logarithms, finite sums and list operations. Its domain, divergence, order and minimizer predicates are local. The disproof cites the separately pinned TrureTuring module.",
+    "domains": "The center and all ball members are real probability vectors on the same finite alphabet. They can have zero coordinates.",
+    "nonvacuity": "For every positive dimension there are probability centers. Every positive-radius ball contains its center because the diagonal divergence is zero.",
+    "preparer": "site-publication-8ae491601c8f30de27976d14814b9ab2488d7283",
+    "reviewer": "site-review-a3XYLaLl8zgEBLJGTM62t6gPv9T_7kH35b5vlEk7GJc",
+    "source_sha256": "4fd530bfab1c917a274f793e7fce1271f655a3ca7710c09c1bde742e1ffcbbe9",
+    "target_digest": "4d3962c72ead4752d53762af20090d4ad1689f2aaad10e21f53e2aa7cf47a1dc"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric P. Hanson"
+    ],
+    "locator": "arXiv:2010.02408v1, Chapter 8, Question 1, square-root Shannon–Jensen clause, printed p. 171 (PDF p. 187). See equations (2.2), (2.3) and (3.1) for the conventions.",
+    "path": "README.md",
+    "prior_credit": "Hanson establishes majorization minima for total-variation balls in Chapter 3 and exhibits three-coordinate counterexamples for ℓᵖ balls when 1 < p < ∞ in Proposition 3.7.1. TrureTuring’s cited Lean declaration refutes the square-root Jensen–Shannon clause using a three-coordinate probability simplex.",
+    "revision": "8ae491601c8f30de27976d14814b9ab2488d7283",
+    "sha256": "4fd530bfab1c917a274f793e7fce1271f655a3ca7710c09c1bde742e1ffcbbe9"
+  },
+  "source_digest": "4fd530bfab1c917a274f793e7fce1271f655a3ca7710c09c1bde742e1ffcbbe9",
+  "sources": {
+    "README.md": {
+      "sha256": "4fd530bfab1c917a274f793e7fce1271f655a3ca7710c09c1bde742e1ffcbbe9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Probability vectors on a finite alphabet, including the boundary of the simplex. -/\ndef hansonJSProbability {d : ℕ} (p : Fin d → ℝ) : Prop :=\n  (∀ i, 0 ≤ p i) ∧ ∑ i, p i = 1\n\n/-- Jensen–Shannon divergence in natural logarithms, with zero-weight terms vanishing. -/\nnoncomputable def hansonJensenShannon {d : ℕ} (p q : Fin d → ℝ) : ℝ :=\n  (1 / 2 : ℝ) * ∑ i, (p i * Real.log (2 * p i / (p i + q i)) +\n    q i * Real.log (2 * q i / (p i + q i)))\n\n/-- Decreasing rearrangement with multiplicity. -/\nnoncomputable def hansonJSDescending {d : ℕ} (p : Fin d → ℝ) : List ℝ :=\n  (List.ofFn p).mergeSort (fun a b => decide (b ≤ a))\n\nnoncomputable def hansonJSPrefixSum (xs : List ℝ) (k : ℕ) : ℝ :=\n  (xs.take k).sum\n\n/-- The relation `r ≺ q` in equation (2.3). -/\ndef hansonJSMajorized {d : ℕ} (r q : Fin d → ℝ) : Prop :=\n  (∀ k < d, hansonJSPrefixSum (hansonJSDescending r) k ≤\n    hansonJSPrefixSum (hansonJSDescending q) k) ∧\n  hansonJSPrefixSum (hansonJSDescending r) d =\n    hansonJSPrefixSum (hansonJSDescending q) d\n\n/-- The majorization-minimizer clause of equation (3.1). -/\ndef hansonJSIsMajorizationMinimizer {d : ℕ} (B : Set (Fin d → ℝ)) (r : Fin d → ℝ) : Prop :=\n  r ∈ B ∧ ∀ q ∈ B, hansonJSMajorized r q\n\n/-- Chapter 8, Question 1 for closed square-root Jensen–Shannon balls. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (d : ℕ) (p : Fin d → ℝ), hansonJSProbability p → ∀ t : ℝ, 0 < t →\n    ∃ r, hansonJSIsMajorizationMinimizer {q | hansonJSProbability q ∧\n      hansonJensenShannon p q ≤ t} r\n",
+    "state": "preparing",
+    "target_digest": "4d3962c72ead4752d53762af20090d4ad1689f2aaad10e21f53e2aa7cf47a1dc"
+  },
+  "target_id": "proposition"
+}
