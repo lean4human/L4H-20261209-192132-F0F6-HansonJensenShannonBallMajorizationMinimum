@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-192132-F0F6-HansonJensenShannonBallMajorizationMinimum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\Delta_d=\\{p\\in\\mathbb R^d:p_i\\ge 0\\ (1\\le i\\le d),\\ \\sum_{i=1}^d p_i=1\\}$ for every integer $d\\ge 1$.\nFor $p,q\\in\\Delta_d$, define the Jensen–Shannon divergence in bits by\n$$\nJ_2(p,q)=\\frac12\\sum_{i=1}^d\n\\left[p_i\\log_2\\!\\left(\\frac{2p_i}{p_i+q_i}\\right)\n+q_i\\log_2\\!\\left(\\frac{2q_i}{p_i+q_i}\\right)\\right].\n$$\nThe closed square-root Jensen–Shannon ball of radius $\\varepsilon>0$ is\n$$\nB_\\varepsilon(p)=\\{q\\in\\Delta_d:\\sqrt{J_2(p,q)}\\le\\varepsilon\\}.\n$$\nWrite $x^\\downarrow$ for the coordinates of $x$ sorted in decreasing order. The relation $r\\prec q$ means\n$$\n\\sum_{i=1}^k r_i^\\downarrow\\le\\sum_{i=1}^k q_i^\\downarrow\n\\quad(1\\le k<d),\n\\qquad\n\\sum_{i=1}^d r_i^\\downarrow=\\sum_{i=1}^d q_i^\\downarrow.\n$$\nFor every $d\\ge 1$, every center $p\\in\\Delta_d$ and every $\\varepsilon>0$, does there exist an $r\\in B_\\varepsilon(p)$ with $r\\prec q$ for every $q\\in B_\\varepsilon(p)$?",
+          "title": "Hanson’s question on majorization minima in square-root Jensen–Shannon balls",
+          "value": "A majorization-minimizer of a ball maximizes every Schur-concave function on that ball. Hanson asks whether the common optimizer that underlies his total-variation continuity bounds also exists for the square-root Jensen–Shannon distance."
+        },
+        "zh": {
+          "statement": "对每个整数 $d\\ge 1$，令 $\\Delta_d=\\{p\\in\\mathbb R^d:p_i\\ge 0\\ (1\\le i\\le d),\\ \\sum_{i=1}^d p_i=1\\}$。\n对 $p,q\\in\\Delta_d$，以比特计的 Jensen–Shannon 散度定义为\n$$\nJ_2(p,q)=\\frac12\\sum_{i=1}^d\n\\left[p_i\\log_2\\!\\left(\\frac{2p_i}{p_i+q_i}\\right)\n+q_i\\log_2\\!\\left(\\frac{2q_i}{p_i+q_i}\\right)\\right].\n$$\n半径为 $\\varepsilon>0$ 的平方根 Jensen–Shannon 闭球为\n$$\nB_\\varepsilon(p)=\\{q\\in\\Delta_d:\\sqrt{J_2(p,q)}\\le\\varepsilon\\}.\n$$\n记 $x^\\downarrow$ 为将 $x$ 的坐标按非增次序排列所得的向量。关系 $r\\prec q$ 表示\n$$\n\\sum_{i=1}^k r_i^\\downarrow\\le\\sum_{i=1}^k q_i^\\downarrow\n\\quad(1\\le k<d),\n\\qquad\n\\sum_{i=1}^d r_i^\\downarrow=\\sum_{i=1}^d q_i^\\downarrow.\n$$\n对每个 $d\\ge 1$、每个中心 $p\\in\\Delta_d$ 和每个 $\\varepsilon>0$，是否都存在 $r\\in B_\\varepsilon(p)$，使得对所有 $q\\in B_\\varepsilon(p)$ 都有 $r\\prec q$？",
+          "title": "Hanson 关于平方根 Jensen–Shannon 球的主序最小元问题",
+          "value": "球中的主序最小元能同时最大化球上的所有 Schur 凹函数。Hanson 的全变差连续性界以这个共同的极值点为基础，本题考察平方根 Jensen–Shannon 距离是否也具有这一性质。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Eric P. Hanson"
+        ],
+        "locator": "arXiv:2010.02408v1, Chapter 8, Question 1, square-root Shannon–Jensen clause, printed p. 171 (PDF p. 187). See equations (2.2), (2.3) and (3.1) for the conventions.",
+        "path": "README.md",
+        "prior_credit": "Hanson establishes majorization minima for total-variation balls in Chapter 3 and exhibits three-coordinate counterexamples for ℓᵖ balls when 1 < p < ∞ in Proposition 3.7.1. TrureTuring’s cited Lean declaration refutes the square-root Jensen–Shannon clause using a three-coordinate probability simplex.",
+        "revision": "8ae491601c8f30de27976d14814b9ab2488d7283",
+        "sha256": "4fd530bfab1c917a274f793e7fce1271f655a3ca7710c09c1bde742e1ffcbbe9"
+      },
+      "state": "preparing",
+      "target_digest": "4d3962c72ead4752d53762af20090d4ad1689f2aaad10e21f53e2aa7cf47a1dc"
+    }
+  }
 }
