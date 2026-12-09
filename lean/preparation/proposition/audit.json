@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero coordinates are allowed. In dimension zero the empty sum is zero, so no vector meets normalization.",
+      "clause": "simplex",
+      "conclusion": "The predicate identifies the nonnegative normalized d-coordinate vectors in the thesis.",
+      "definitions": "The coordinate inequalities and total mass one in the frozen simplex are precisely the two conjuncts of hansonJSProbability.",
+      "dependencies": "The expression uses the Mathlib finite sum over the full index type Fin d.",
+      "hypotheses": "The center and each ball member satisfy the same real probability predicate on Fin d.",
+      "nonvacuity": "For positive d, the vector of mass one at the first coordinate supplies an admissible center.",
+      "quantifiers": "The dimension ranges over positive integers and the center ranges over all probability vectors of that dimension.",
+      "scope_and_credit": "Hanson defines this probability simplex in Chapter 2, printed p. 7 and PDF p. 23.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each term with zero weight vanishes, including both terms at a common zero coordinate.",
+      "clause": "divergence",
+      "conclusion": "Multiplying the bit divergence by the positive ln 2 gives the Lean natural-log divergence.",
+      "definitions": "The two terms share denominator p_i+q_i and have numerators 2p_i and 2q_i with their respective weights and a common factor of one half.",
+      "dependencies": "Mathlib supplies real totalized division and Real.log. The base change applies wherever a weight is positive.",
+      "hypotheses": "The weights are nonnegative. Whenever a weight is positive, its logarithm has a positive argument.",
+      "nonvacuity": "At p=q the positive-weight ratios equal one and the remaining weights vanish, so J(p,p)=0.",
+      "quantifiers": "For each pair of probability vectors on the same finite alphabet, the formula sums over all their coordinates.",
+      "scope_and_credit": "Chapter 8 Question 1 names the divergence. The frozen README spells out its standard coordinate formula, using the base-2 convention on printed p. 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a common zero both products vanish. At a single zero the positively weighted term is retained.",
+      "clause": "zero-and-scale",
+      "conclusion": "The change of base identifies J with (ln 2)J₂ and the threshold transform gives exactly the same ball.",
+      "definitions": "Real division and Real.log are totalized. The multiplication by each coordinate yields zero when its own weight vanishes.",
+      "dependencies": "The radius transformation uses Jensen–Shannon nonnegativity, positivity of ln 2, and squaring on nonnegative reals.",
+      "hypotheses": "With a strictly positive metric radius ε the threshold t=ε² ln 2 is strictly positive.",
+      "nonvacuity": "Every strictly positive threshold has the strictly positive inverse radius sqrt(t / ln 2).",
+      "quantifiers": "The zero-weight convention applies separately to both summands at each coordinate and for all simplex inputs.",
+      "scope_and_credit": "The manuscript makes the conversion explicit. Hanson distinguishes the two logarithm bases on printed p. 9.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weak inequality includes the boundary. Arbitrarily large positive radii are included.",
+      "clause": "closed-ball",
+      "conclusion": "Using J=(ln 2)J₂ and t=ε² ln 2 gives exactly the square-root ball of the frozen statement.",
+      "definitions": "The ball is the intersection of the probability simplex with the divergence sublevel set.",
+      "dependencies": "The set comprehension uses hansonJSProbability and hansonJensenShannon at the same d and center.",
+      "hypotheses": "The condition uses an arbitrary positive real threshold and requires q to be a probability vector on the same alphabet.",
+      "nonvacuity": "Each ball contains p because J(p,p)=0 and the threshold is positive.",
+      "quantifiers": "Each admissible center and positive radius determine one set that is used for both the witness and the comparisons.",
+      "scope_and_credit": "The thesis closed-ball convention in Eq. (2.2) is applied to the square-root metric named in Chapter 8 Question 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean includes the trivial empty prefix at k=0. At d=1 there are no positive proper prefixes.",
+      "clause": "majorization",
+      "conclusion": "Each proper descending prefix of r is at most the matching prefix of q and their total sums agree.",
+      "definitions": "List.ofFn preserves coordinate multiplicities. The comparator b ≤ a orders coordinates nonincreasingly, and take then sum gives the prefix sums.",
+      "dependencies": "The Lean definition uses finite lists, descending merge sort and sums of their prefixes.",
+      "hypotheses": "Both sides use vectors in the same dimension. The ball predicate separately imposes probability membership.",
+      "nonvacuity": "Each vector satisfies the relation against itself. Within the target it compares members of a ball that contains its center.",
+      "quantifiers": "The order compares every natural prefix length below d and separately compares the full sums at d.",
+      "scope_and_credit": "Equation (2.3) of the thesis gives this direction with its majorizing vector set to q.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The witness may be on the ball boundary and may have zero coordinates. Equivalent minima under permutation are permitted.",
+      "clause": "universal-minimizer",
+      "conclusion": "The affirmative proposition asserts a least element in the majorization preorder for every square-root Jensen–Shannon ball.",
+      "definitions": "The minimizer predicate requires membership in the displayed ball and majorization by every member of that ball.",
+      "dependencies": "The universal statement composes the local probability, divergence and descending-prefix relation through the minimizer predicate.",
+      "hypotheses": "The real threshold ranges over all positive values and the center lies in the corresponding finite simplex.",
+      "nonvacuity": "Each positive dimension has admissible centers and the ball contains its center. The witness is required to belong to the ball.",
+      "quantifiers": "For every dimension, admissible center and positive radius there must be one r that works for all q in that ball.",
+      "scope_and_credit": "Hanson asks this question in Chapter 8 Question 1 using the minimizer convention of Eq. (3.1). The fixed TrureTuring declaration supplies the disproof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "16f4baa9a5be47a4701be80528f64cddf192a7b35f0e033d747b7341ea944323",
+  "repository": "lean4human/L4H-20261209-192132-F0F6-HansonJensenShannonBallMajorizationMinimum",
+  "reviewer_operation": "site-review-a3XYLaLl8zgEBLJGTM62t6gPv9T_7kH35b5vlEk7GJc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The six anchored clauses cover the full affirmative square-root Shannon–Jensen question in Chapter 8 Question 1. They account for the probability domain, divergence and zero weights, the positive closed-ball threshold, the direction and equality of the descending prefix order, and a ball member majorized by all members. The other metrics are separate questions. The standard coordinate formula is explicit in the frozen manuscript, and the thesis supplies the named metric and the surrounding definitions.",
+  "source_digest": "4fd530bfab1c917a274f793e7fce1271f655a3ca7710c09c1bde742e1ffcbbe9",
+  "target_id": "proposition"
+}

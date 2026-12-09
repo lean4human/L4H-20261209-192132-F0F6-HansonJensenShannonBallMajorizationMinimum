@@ -24,6 +24,30 @@
           "value": "球中的主序最小元能同时最大化球上的所有 Schur 凹函数。Hanson 的全变差连续性界以这个共同的极值点为基础，本题考察平方根 Jensen–Shannon 距离是否也具有这一性质。"
         }
       },
+      "review": {
+        "boundary_cases": "Each zero-weight term vanishes, including at a common zero. Equality at the radius is included. The empty prefix is trivial and dimension zero has no probability vectors.",
+        "correspondence": {
+          "conclusion": "Every admissible dimension, center and positive radius must admit a point r in the closed ball that is majorized by every member of that ball.",
+          "correspondence": "The decreasing lists give the same coordinate prefixes as Eq. (2.3) and include the trivial empty prefix. Jensen–Shannon nonnegativity and positivity of ln 2 identify the square-root ball with the Lean sublevel set under t=ε² ln 2. The inverse radius is sqrt(t / ln 2).",
+          "definitions": "Chapter 2 defines the finite probability simplex, the closed-ball convention in Eq. (2.2), base-2 log and natural ln, and majorization in Eq. (2.3). Chapter 3 gives the minimizer convention in Eq. (3.1). The frozen README expands the named Jensen–Shannon divergence in its standard coordinate form.",
+          "hypotheses": "The manuscript ranges over positive dimensions, arbitrary probability centers and positive metric radii. Lean uses every natural d with a probability center, which excludes d=0, and positive t corresponding to ε² ln 2.",
+          "reviewer": "site-review-a3XYLaLl8zgEBLJGTM62t6gPv9T_7kH35b5vlEk7GJc",
+          "scope": "The frozen target formalizes the Jensen–Shannon clause of the original open question. The Hellinger, Bures, Wasserstein and other-metric questions have separate scope. The TrureTuring disproof is cited as a later result.",
+          "source_statement": "Eric P. Hanson, arXiv:2010.02408v1, Chapter 8, Question 1, specifically the square-root Shannon-Jensen divergence clause on printed p. 171 and PDF p. 187."
+        },
+        "dependencies": "The target imports Mathlib for real logarithms, finite sums and list operations. Its domain, divergence, order and minimizer predicates are local. The disproof cites the separately pinned TrureTuring module.",
+        "domains": "The center and all ball members are real probability vectors on the same finite alphabet. They can have zero coordinates.",
+        "evidence": {
+          "audit_sha256": "8dd5c5b86c60fdf98f24275948cc9398199838fd5a1f177f489e5b90ae5a74dd",
+          "owner_pull_request": 1,
+          "proposal_sha256": "16f4baa9a5be47a4701be80528f64cddf192a7b35f0e033d747b7341ea944323"
+        },
+        "nonvacuity": "For every positive dimension there are probability centers. Every positive-radius ball contains its center because the diagonal divergence is zero.",
+        "preparer": "site-publication-8ae491601c8f30de27976d14814b9ab2488d7283",
+        "reviewer": "site-review-a3XYLaLl8zgEBLJGTM62t6gPv9T_7kH35b5vlEk7GJc",
+        "source_sha256": "4fd530bfab1c917a274f793e7fce1271f655a3ca7710c09c1bde742e1ffcbbe9",
+        "target_digest": "4d3962c72ead4752d53762af20090d4ad1689f2aaad10e21f53e2aa7cf47a1dc"
+      },
       "source": {
         "authors": [
           "Eric P. Hanson"
@@ -34,7 +58,7 @@
         "revision": "8ae491601c8f30de27976d14814b9ab2488d7283",
         "sha256": "4fd530bfab1c917a274f793e7fce1271f655a3ca7710c09c1bde742e1ffcbbe9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4d3962c72ead4752d53762af20090d4ad1689f2aaad10e21f53e2aa7cf47a1dc"
     }
   }
